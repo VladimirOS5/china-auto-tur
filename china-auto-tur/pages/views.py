@@ -1,17 +1,47 @@
+from django.db.models import F
+from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.views.decorators.http import require_POST
-from .models import HeroSlide
+from .models import HeroSlide, Message, Poll, PollOption
 from blog.models import Article
 from catalog.models import Brand, Car
 from config.utils import digits_ok
 from orders.models import Order
-from .models import Message
+
+
+def _get_active_poll():
+    poll = Poll.objects.filter(active=True).prefetch_related("options").first()
+    if not poll:
+        poll = Poll.objects.create(question="Какой тип двигателя из Китая вы бы выбрали?")
+        PollOption.objects.bulk_create([
+            PollOption(poll=poll, text="Электромобиль (Zeekr, BYD, Avatr)"),
+            PollOption(poll=poll, text="Гибрид (Li Auto, Voyah, Aito)"),
+            PollOption(poll=poll, text="Бензин (Geely, Chery, Haval)"),
+        ])
+    return poll
+
+
+def _poll_payload(poll):
+    opts = list(poll.options.all())
+    total = sum(o.votes for o in opts)
+    return total, [
+        {
+            "id": o.pk,
+            "text": o.text,
+            "votes": o.votes,
+            "pct": round(o.votes * 100 / total) if total else 0,
+        }
+        for o in opts
+    ]
 
 
 def home(request):
     slides = HeroSlide.objects.filter(active=True)[:3]
     all_cars = Car.objects.select_related("brand").all()
+    poll = _get_active_poll()
+    poll_total, poll_options = _poll_payload(poll)
+    voted_polls = request.session.get("voted_polls", [])
     return render(
         request,
         "home.html",
@@ -22,8 +52,35 @@ def home(request):
             "articles": Article.objects.all()[:3],
             "slides": slides,
             "sent": request.GET.get("sent") == "1",
+            "poll": poll,
+            "poll_options": poll_options,
+            "poll_total": poll_total,
+            "poll_voted": poll.pk in voted_polls,
         },
     )
+
+
+@require_POST
+def poll_vote(request):
+    option_id = request.POST.get("option_id", "")
+    if not option_id.isdigit():
+        return JsonResponse({"ok": False, "error": "Выберите вариант ответа"}, status=400)
+    option = PollOption.objects.select_related("poll").filter(pk=int(option_id)).first()
+    if not option or not option.poll.active:
+        return JsonResponse({"ok": False, "error": "Вариант не найден"}, status=404)
+    poll = option.poll
+    voted_polls = list(request.session.get("voted_polls", []))
+    if poll.pk in voted_polls:
+        total, options = _poll_payload(poll)
+        return JsonResponse(
+            {"ok": False, "error": "Вы уже голосовали в этом опросе", "total": total, "options": options},
+            status=400,
+        )
+    PollOption.objects.filter(pk=option.pk).update(votes=F("votes") + 1)
+    voted_polls.append(poll.pk)
+    request.session["voted_polls"] = voted_polls
+    total, options = _poll_payload(poll)
+    return JsonResponse({"ok": True, "total": total, "voted_option": option.pk, "options": options})
 
 
 @require_POST

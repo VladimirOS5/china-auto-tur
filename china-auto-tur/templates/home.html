@@ -97,6 +97,44 @@
   </div>
 </section>
 
+<!-- Голосование -->
+{% if poll %}
+<section class="sec">
+  <div class="wrap narrow">
+    <h2>Опрос</h2>
+    <div class="poll-box" id="poll-box" data-voted="{{ poll_voted|yesno:'1,0' }}">
+      <h3 class="poll-box__q">{{ poll.question }}</h3>
+      {% if poll_voted %}
+        <div class="poll-results">
+          {% for opt in poll_options %}
+            <div class="poll-res-item">
+              <div class="poll-res-head"><span>{{ opt.text }}</span><b>{{ opt.pct }}% ({{ opt.votes }})</b></div>
+              <div class="poll-bar"><div class="poll-bar__fill" style="width: {{ opt.pct }}%"></div></div>
+            </div>
+          {% endfor %}
+          <p class="muted poll-total">Всего голосов: {{ poll_total }}</p>
+        </div>
+      {% else %}
+        <form id="poll-form" method="post" action="/poll/vote/">
+          {% csrf_token %}
+          <div class="poll-options">
+            {% for opt in poll_options %}
+              <label class="poll-option">
+                <input type="radio" name="option_id" value="{{ opt.id }}" required>
+                <span>{{ opt.text }}</span>
+              </label>
+            {% endfor %}
+          </div>
+          <p class="err" id="poll-error" hidden></p>
+          <button type="submit" class="btn">Проголосовать</button>
+        </form>
+        <div class="poll-results" id="poll-results" hidden></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <!-- Обратный звонок -->
 <section class="sec dark">
   <div class="wrap">

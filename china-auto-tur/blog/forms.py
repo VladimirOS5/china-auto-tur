@@ -1,13 +1,13 @@
 from django import forms
-from .models import Post
+from .models import Article
 
 
-class PostForm(forms.ModelForm):
+class ArticleForm(forms.ModelForm):
     class Meta:
-        model = Post
-        fields = ('title', 'excerpt', 'content', 'image', 'is_published')
+        model = Article
+        fields = ("title", "lead", "body")
         widgets = {
-            'title': forms.TextInput(attrs={'placeholder': 'Например: Обзор нового Zeekr 001'}),
-            'excerpt': forms.Textarea(attrs={'rows': 2, 'placeholder': 'Короткое описание в 1–2 предложения...'}),
-            'content': forms.Textarea(attrs={'rows': 8, 'placeholder': 'Полный текст новости или обзора...'}),
+            "title": forms.TextInput(attrs={"placeholder": "Например: Обзор нового Zeekr 001"}),
+            "lead": forms.Textarea(attrs={"rows": 2, "placeholder": "Короткое описание в 1–2 предложения..."}),
+            "body": forms.Textarea(attrs={"rows": 8, "placeholder": "Полный текст новости или обзора..."}),
         }

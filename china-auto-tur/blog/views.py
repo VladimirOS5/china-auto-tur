@@ -23,7 +23,7 @@ def _is_staff(user):
 
 
 def _make_slug(title):
-    trans = "".join(_CYR.get(ch, ch) for ch in title.lower())
+    trans = "".join(str(_CYR.get(ch, ch)) for ch in title.lower())
     base = slugify(trans) or f"news-{int(time.time())}"
     slug = base
     n = 2

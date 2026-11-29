@@ -177,3 +177,46 @@ document.querySelectorAll('input[name="phone"]').forEach(function (inp) {
   });
   if (inp.value) inp.value = formatPhone(inp.value);
 });
+
+// голосование на главной
+var pollForm = document.getElementById('poll-form');
+if (pollForm) {
+  pollForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('poll-error');
+    var resEl = document.getElementById('poll-results');
+    var token = pollForm.querySelector('[name=csrfmiddlewaretoken]').value;
+    if (errEl) errEl.hidden = true;
+    fetch(pollForm.action, {
+      method: 'POST',
+      body: new FormData(pollForm),
+      headers: { 'X-CSRFToken': token }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok && !d.options) {
+          if (errEl) {
+            errEl.textContent = d.error || 'Не удалось сохранить голос';
+            errEl.hidden = false;
+          }
+          return;
+        }
+        if (d.options && resEl) {
+          resEl.innerHTML = d.options.map(function (o) {
+            return '<div class="poll-res-item">' +
+              '<div class="poll-res-head"><span>' + o.text + '</span><b>' + o.pct + '% (' + o.votes + ')</b></div>' +
+              '<div class="poll-bar"><div class="poll-bar__fill" style="width:' + o.pct + '%"></div></div>' +
+              '</div>';
+          }).join('') + '<p class="muted poll-total">Всего голосов: ' + d.total + '</p>';
+          pollForm.hidden = true;
+          resEl.hidden = false;
+        }
+      })
+      .catch(function () {
+        if (errEl) {
+          errEl.textContent = 'Ошибка сети, попробуйте ещё раз';
+          errEl.hidden = false;
+        }
+      });
+  });
+}

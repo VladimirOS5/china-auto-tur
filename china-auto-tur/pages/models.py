@@ -34,4 +34,32 @@ class HeroSlide(models.Model):
         ordering = ["order"]
 
     def __str__(self):
-        return self.title or f"Слайд {self.id}"
+        return self.title or f"Слайд {self.pk}"
+
+
+class Poll(models.Model):
+    question = models.CharField("Вопрос", max_length=200)
+    active = models.BooleanField("Показывать на сайте", default=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created"]
+        verbose_name = "Опрос"
+        verbose_name_plural = "Опросы"
+
+    def __str__(self):
+        return self.question
+
+
+class PollOption(models.Model):
+    poll = models.ForeignKey(Poll, related_name="options", on_delete=models.CASCADE)
+    text = models.CharField("Вариант ответа", max_length=120)
+    votes = models.PositiveIntegerField("Голосов", default=0)
+
+    class Meta:
+        ordering = ["id"]
+        verbose_name = "Вариант ответа"
+        verbose_name_plural = "Варианты ответа"
+
+    def __str__(self):
+        return f"{self.text} ({self.votes})"
