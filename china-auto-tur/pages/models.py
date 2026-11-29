@@ -23,33 +23,14 @@ class Message(models.Model):
 
 
 class HeroSlide(models.Model):
-    # слайд главного экрана: админ сам добавляет фото и меняет их порядок
     title = models.CharField("Название", max_length=100, blank=True)
     photo = models.ImageField("Фото авто", upload_to="hero/")
     order = models.PositiveIntegerField("Порядок", default=1)
     active = models.BooleanField("Показывать на сайте", default=True)
 
     class Meta:
-        verbose_name = "Слайд героя"
-        verbose_name_plural = "Слайды героя"
-        ordering = ["order"]  # сортировка по порядку, заданному админом
-
-    def __str__(self):
-        # в админке удобно видеть название или номер слайда
-        return self.title or f"Слайд {self.id}"
-
-
-class HeroSlide(models.Model):
-    """Слайд главного экрана: админ сам добавляет фото и меняет порядок."""
-
-    title = models.CharField("Название", max_length=100, blank=True)
-    photo = models.ImageField("Фото авто", upload_to="hero/")
-    order = models.PositiveIntegerField("Порядок", default=1)
-    active = models.BooleanField("Показывать на сайте", default=True)
-
-    class Meta:
-        verbose_name = "Слайд героя"
-        verbose_name_plural = "Слайды героя"
+        verbose_name = "Слайд"
+        verbose_name_plural = "Слайды"
         ordering = ["order"]
 
     def __str__(self):

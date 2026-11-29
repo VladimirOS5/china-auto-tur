@@ -45,8 +45,16 @@ class Car(models.Model):
             self.slug = slugify(f"{self.brand.name}-{self.name}")[:160]
         super().save(*args, **kwargs)
 
+    @property
+    def full_name(self):
+        b = self.brand.name.strip()
+        n = self.name.strip()
+        if n.lower().startswith(b.lower()):
+            return n
+        return f"{b} {n}"
+
     def __str__(self):
-        return f"{self.brand.name} {self.name}"
+        return self.full_name
 
 
 class Trim(models.Model):

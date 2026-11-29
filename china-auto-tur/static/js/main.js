@@ -3,28 +3,52 @@ var burger = document.getElementById('burger'), mob = document.getElementById('m
 if (burger) burger.onclick = function () { mob.classList.toggle('open'); };
 
 // модалки
-function openM(id) { var m = document.getElementById('modal-' + id); if (m) m.classList.add('open'); }
-function closeM(m) { m.classList.remove('open'); }
-document.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { openM(b.dataset.open); }; });
-document.querySelectorAll('.modal').forEach(function (m) {
-  m.addEventListener('click', function (e) { if (e.target === m) closeM(m); });
-  m.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { closeM(m); }; });
+function openM(id) {
+  var m = document.getElementById('modal-' + id);
+  if (m) m.classList.add('open');
+}
+function closeM(m) {
+  if (m) m.classList.remove('open');
+}
+document.querySelectorAll('[data-modal-open], [data-open]').forEach(function (b) {
+  b.onclick = function () {
+    openM(b.dataset.modalOpen || b.dataset.open);
+  };
 });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeM); });
+document.querySelectorAll('.modal').forEach(function (m) {
+  m.addEventListener('click', function (e) {
+    if (e.target === m) closeM(m);
+  });
+  m.querySelectorAll('[data-modal-close], [data-close]').forEach(function (b) {
+    b.onclick = function () { closeM(m); };
+  });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeM);
+});
 
 // заявка из модалки
-var rf = document.getElementById('reqform');
+var rf = document.getElementById('request-form') || document.getElementById('reqform');
 if (rf) rf.onsubmit = function (e) {
   e.preventDefault();
   var token = rf.querySelector('[name=csrfmiddlewaretoken]').value;
   fetch(rf.action, { method: 'POST', body: new FormData(rf), headers: { 'X-CSRFToken': token } })
     .then(function (r) { return r.json(); })
     .then(function (d) {
-      closeM(document.getElementById('modal-req'));
-      if (d.ok) { rf.reset(); openM('ok'); }
-      else { document.getElementById('errtext').textContent = d.error; openM('err'); }
+      closeM(document.getElementById('modal-request') || document.getElementById('modal-req'));
+      if (d.ok) {
+        rf.reset();
+        openM(document.getElementById('modal-success') ? 'success' : 'ok');
+      } else {
+        var errEl = document.getElementById('error-text') || document.getElementById('errtext');
+        if (errEl && d.error) errEl.textContent = d.error;
+        openM(document.getElementById('modal-error') ? 'error' : 'err');
+      }
     })
-    .catch(function () { closeM(document.getElementById('modal-req')); openM('err'); });
+    .catch(function () {
+      closeM(document.getElementById('modal-request') || document.getElementById('modal-req'));
+      openM(document.getElementById('modal-error') ? 'error' : 'err');
+    });
 };
 
 // итог на странице заказа
@@ -88,3 +112,49 @@ document.addEventListener('error', function (e) {
   i.dataset.fb = 1;
   i.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="384" height="220"><rect width="384" height="220" fill="#1d1d25"/><path d="M96 140h192l-24-38c-6-9-15-14-26-14h-92c-11 0-20 5-26 14z" fill="#2a2a33"/><circle cx="140" cy="146" r="14" fill="#4d7cfe"/><circle cx="244" cy="146" r="14" fill="#ff6a00"/></svg>');
 }, true);
+
+// фильтр марок на главной
+var brandFilter = document.getElementById('brand-filter');
+var homeGrid = document.getElementById('home-cars-grid');
+if (brandFilter && homeGrid) {
+  brandFilter.addEventListener('click', function (e) {
+    var btn = e.target.closest('.brand-item');
+    if (!btn) return;
+    brandFilter.querySelectorAll('.brand-item').forEach(function (b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    var brandId = btn.dataset.brand;
+    homeGrid.querySelectorAll('.home-car-card').forEach(function (card) {
+      card.style.display = (brandId === 'all' || card.dataset.brand === brandId) ? '' : 'none';
+    });
+  });
+}
+
+// маска и проверка телефона: только цифры, максимум 11
+function formatPhone(val) {
+  var d = val.replace(/\D/g, '');
+  if (!d) return '';
+  if (d[0] === '8') d = '7' + d.slice(1);
+  if (d[0] !== '7') d = '7' + d;
+  d = d.slice(0, 11);
+  var res = '+7';
+  if (d.length > 1) res += ' (' + d.slice(1, 4);
+  if (d.length > 4) res += ') ' + d.slice(4, 7);
+  if (d.length > 7) res += '-' + d.slice(7, 9);
+  if (d.length > 9) res += '-' + d.slice(9, 11);
+  return res;
+}
+
+document.querySelectorAll('input[name="phone"]').forEach(function (inp) {
+  inp.addEventListener('input', function (e) {
+    if (e.inputType === 'deleteContentBackward' && inp.value.replace(/\D/g, '').length <= 1) {
+      inp.value = '';
+    } else {
+      inp.value = formatPhone(inp.value);
+    }
+    var digits = inp.value.replace(/\D/g, '');
+    inp.setCustomValidity(digits.length === 11 ? '' : 'Введите 11 цифр номера телефона');
+  });
+  if (inp.value) inp.value = formatPhone(inp.value);
+});

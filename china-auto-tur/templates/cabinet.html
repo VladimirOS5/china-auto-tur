@@ -8,7 +8,7 @@
     <tbody>
     {% for o in orders %}
       <tr><td>{{ o.id }}</td><td>{{ o.name }}<br><span class="muted">{{ o.phone }}</span></td>
-      <td><a class="link" href="/catalog/{{ o.car.slug }}/">{{ o.car.brand.name }} {{ o.car.name }}</a></td>
+      <td>{% if o.car %}<a class="link" href="/catalog/{{ o.car.slug }}/">{{ o.car.full_name }}</a>{% else %}Индивидуальный подбор{% endif %}</td>
       <td>{% if manager %}
         <form method="post" class="inline">{% csrf_token %}<input type="hidden" name="order_id" value="{{ o.id }}">
           <select name="status">{% for v, l in statuses %}<option value="{{ v }}" {% if o.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>

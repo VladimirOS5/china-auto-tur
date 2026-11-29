@@ -55,6 +55,22 @@ def quick(request):
     phone = request.POST.get("phone", "").strip()
     if not name or not digits_ok(phone) or not request.POST.get("consent"):
         return JsonResponse({"ok": False, "error": "Проверьте имя, телефон и согласие"}, status=400)
-    Message.objects.create(kind="request", name=name, phone=phone,
-                           text=request.POST.get("comment", ""))
+    brand_q = request.POST.get("brand", "").strip()
+    comment = request.POST.get("comment", "").strip()
+    car = None
+    if brand_q:
+        car = (
+            Car.objects.filter(name__icontains=brand_q).first()
+            or Car.objects.filter(brand__name__icontains=brand_q).first()
+        )
+    full_comment = f"Марка: {brand_q}. {comment}".strip() if brand_q else comment
+    Order.objects.create(
+        car=car,
+        user=request.user if request.user.is_authenticated else None,
+        name=name,
+        phone=phone,
+        comment=full_comment,
+        total_cny=car.price_cny if car else 0,
+    )
+    Message.objects.create(kind="request", name=name, phone=phone, text=full_comment)
     return JsonResponse({"ok": True})

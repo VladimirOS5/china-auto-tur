@@ -6,59 +6,60 @@
 {% block desc %}Подберём и доставим автомобиль из Китая под ключ. Цена известна заранее: таможня, логистика и комиссия. Гарантия 2 года.{% endblock %}
 
 {% block content %}
-<!-- Главный экран: три фото авто + баннер NEWS 2026 -->
-<section class="hero">
+<section class="banner">
   <h1 class="sr-only">Автомобили из Китая под ключ</h1>
-  <div class="hero-cards">
+  <div class="banner-cards">
     {% if slides %}
-      {# Если админ добавил слайды — показываем их #}
       {% for s in slides %}
         <img src="{{ s.photo.url }}"
              alt="{{ s.title|default:'Авто из Китая' }}"
              class="{% if forloop.counter == 2 %}main{% else %}side{% endif %}">
       {% endfor %}
     {% else %}
-      {# Иначе берём первые три машины из каталога #}
-      {% for car in cars %}
-        {% if car.photo %}
-          <img src="{% static car.photo %}"
-               alt="{{ car.name }}"
-               class="{% if forloop.counter == 2 %}main{% else %}side{% endif %}">
-        {% endif %}
-      {% endfor %}
+      <a href="/catalog/nio-nio-et9/" class="side" title="NIO ET9">
+        <img src="{% static 'img/cars/Nio/NIO-ET9.jpg' %}" alt="NIO ET9">
+      </a>
+      <a href="/catalog/aito-m5/" class="main" title="Aito M5">
+        <img src="{% static 'img/cars/Aito/M5.jpg' %}" alt="Aito M5">
+      </a>
+      <a href="/catalog/im-im-l7/" class="side" title="IM L7">
+        <img src="{% static 'img/cars/IM/IM L7.png' %}" alt="IM L7">
+      </a>
     {% endif %}
   </div>
-  <a class="news-banner" href="/news/">
+  <div class="news-banner">
     <span>NEWS 2026</span>
-  </a>
-</section>
-
-<!-- Блок с популярными марками -->
-<section class="sec">
-  <div class="wrap">
-    <h2>Бренды, с которыми мы работаем</h2>
-    <div class="brands">
-      {% for b in brands %}
-        <a class="tile" href="/catalog/?brand={{ b.id }}">
-          <b>{{ b.name }}</b>
-          <span>{{ b.cars.count }} моделей</span>
-        </a>
-      {% endfor %}
-    </div>
   </div>
 </section>
 
-<!-- Популярные авто -->
+<!-- Каталог -->
 <section class="sec">
   <div class="wrap">
     <div class="head">
-      <h2>Популярные авто</h2>
-      <a class="link" href="/catalog/">Каталог автомобилей из Китая →</a>
+      <h2>Каталог автомобилей</h2>
+      <a class="link" href="/catalog/">Весь каталог →</a>
     </div>
-    <div class="cards">
-      {% for car in cars %}
-        {% include "card.html" %}
-      {% endfor %}
+    <div class="home-catalog">
+      <aside class="brand-sidebar" id="brand-filter">
+        <button type="button" class="brand-item active" data-brand="all">Все</button>
+        {% for b in brands %}
+          <button type="button" class="brand-item" data-brand="{{ b.id }}">{{ b.name }}</button>
+        {% endfor %}
+      </aside>
+      <div class="home-cars-grid" id="home-cars-grid">
+        {% for car in all_cars %}
+          <a class="home-car-card" href="/catalog/{{ car.slug }}/" data-brand="{{ car.brand_id }}">
+            {% if car.photo %}
+              <img src="{% static car.photo %}" alt="{{ car.brand.name }} {{ car.name }}">
+            {% else %}
+              <div class="noimg">Нет фото</div>
+            {% endif %}
+            <div class="home-car-card__title">{{ car.full_name }}</div>
+          </a>
+        {% empty %}
+          <p class="muted">Автомобили скоро появятся.</p>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
@@ -76,7 +77,7 @@
   </div>
 </section>
 
-<!-- Новости: берём поле body, а не content -->
+<!-- Новости -->
 <section class="sec">
   <div class="wrap">
     <div class="head">
@@ -95,7 +96,7 @@
   </div>
 </section>
 
-<!-- Форма обратного звонка -->
+<!-- Обратный звонок -->
 <section class="sec dark">
   <div class="wrap">
     <h2>Нужна помощь с выбором?</h2>
@@ -104,8 +105,8 @@
     <form class="form" method="post" action="/callback/">
       {% csrf_token %}
       <div class="row">
-        <input name="phone" placeholder="+7 ___ ___ __ __">
-        <button class="btn red">Перезвоните мне</button>
+        <input type="tel" inputmode="tel" maxlength="18" name="phone" placeholder="+7 (___) ___-__-__" required>
+        <button class="btn red">Позвонить нам</button>
       </div>
       <p class="note">Нажимая кнопку, вы соглашаетесь с <a href="/policy/">политикой</a>.</p>
     </form>

@@ -5,7 +5,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{% block title %}China Auto Tur{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+<link rel="stylesheet" href="{% static 'css/style.css' %}?v=2" />
 {% block meta %}{% endblock %}
 </head>
 <body>
@@ -17,8 +17,9 @@
 </div>
 <header class="header">
 <div class="container header__inner">
-{% if request.path == "/" %}<span class="logo">CHINA-AUTO-TUR</span>{% else %}<a href="/" class="logo">CHINA-AUTO-TUR</a>{% endif %}
+{% if request.path == "/" %}<span class="logo">CHINA-<span>AUTO</span>-TUR</span>{% else %}<a href="/" class="logo">CHINA-<span>AUTO</span>-TUR</a>{% endif %}
 <nav class="header__nav">
+{% if request.path == "/" %}<span class="nav-link nav-link--active">Главная</span>{% else %}<a href="/" class="nav-link">Главная</a>{% endif %}
 {% if "/catalog/" in request.path %}<span class="nav-link nav-link--active">Каталог</span>{% else %}<a href="/catalog/" class="nav-link">Каталог</a>{% endif %}
 {% if "/calc/" in request.path %}<span class="nav-link nav-link--active">Расчёт</span>{% else %}<a href="/calc/" class="nav-link">Расчёт</a>{% endif %}
 {% if "/news/" in request.path %}<span class="nav-link nav-link--active">Новости</span>{% else %}<a href="/news/" class="nav-link">Новости</a>{% endif %}
@@ -27,6 +28,7 @@
 </nav>
 <div class="header__actions">
 {% if request.user.is_authenticated %}
+{% if request.user.is_staff %}<a href="/admin/" class="nav-link">Админка</a>{% endif %}
 <a href="/accounts/cabinet/" class="nav-link">{{ request.user.username }}</a>
 <a href="/accounts/logout/" class="nav-link">Выйти</a>
 {% else %}
@@ -91,14 +93,14 @@
 </footer>
 <div class="modal" id="modal-request" role="dialog" aria-modal="true" aria-label="Заявка на подбор">
 <div class="modal__box">
-<button type="button" class="btn btn--icon modal__close" data-modal-close aria-label="Закрыть"><span class="icon">close</span></button>
+<button type="button" class="btn btn--secondary modal__close" data-modal-close>Закрыть</button>
 <h3 class="modal__title">Заявка на подбор автомобиля</h3>
 <form id="request-form" method="post" action="/quick/">
 {% csrf_token %}
 <label class="field-label">Имя</label>
 <input class="field" name="name" placeholder="Как к вам обращаться" />
 <label class="field-label">Телефон</label>
-<input class="field" name="phone" placeholder="+7 (___) ___-__-__" />
+<input class="field" type="tel" inputmode="tel" maxlength="18" name="phone" placeholder="+7 (___) ___-__-__" required />
 <label class="field-label">Марка (необязательно)</label>
 <input class="field" name="brand" placeholder="Zeekr, Li Auto, BYD…" />
 <label class="field-label">Комментарий</label>
@@ -128,6 +130,6 @@
 </div>
 </div>
 </div>
-<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/main.js' %}?v=2"></script>
 </body>
 </html>

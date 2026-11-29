@@ -10,12 +10,14 @@ from .models import Message
 
 def home(request):
     slides = HeroSlide.objects.filter(active=True)[:3]
+    all_cars = Car.objects.select_related("brand").all()
     return render(
         request,
         "home.html",
         {
-            "brands": Brand.objects.all()[:8],
-            "cars": Car.objects.all()[:3],
+            "brands": Brand.objects.all(),
+            "cars": all_cars[:3],
+            "all_cars": all_cars,
             "articles": Article.objects.all()[:3],
             "slides": slides,
             "sent": request.GET.get("sent") == "1",

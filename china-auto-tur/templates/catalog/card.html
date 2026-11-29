@@ -13,7 +13,7 @@ endblock %} {% block meta %} {# description пишем под человека: 
 {% endblock %} {% block content %}
 <section class="car-page">
   <div class="container">
-    {# крошки: текущая страница без ссылки, правило «ссылок на себя нет» #}
+    <!-- крошки: текущая страница без ссылки, правило «ссылок на себя нет» -->
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a href="/" class="breadcrumbs__link">Главная</a>
       <span class="breadcrumbs__separator">/</span>
@@ -29,7 +29,7 @@ endblock %} {% block meta %} {# description пишем под человека: 
     </nav>
 
     <div class="car-page__layout">
-      {# галерея: пока одно фото, миниатюры добавим когда появятся доп. кадры #}
+      <!-- галерея: пока одно фото, миниатюры добавим когда появятся доп. кадры -->
       <div class="car-page__gallery">
         {% if car.photo %}
         <img
@@ -55,7 +55,7 @@ endblock %} {% block meta %} {# description пишем под человека: 
         <h1 class="buy-panel__title">{{ car.name }}</h1>
         <p class="buy-panel__price">{{ car.price_cny|floatformat:0 }} ¥</p>
 
-        {# кнопка ведёт на страницу заказа, её соберём следующим шагом #}
+        <!-- кнопка ведёт на страницу заказа, её соберём следующим шагом -->
         <a href="/order/?car={{ car.slug }}" class="btn btn--fire btn--l"
           >Заказать</a
         >
@@ -89,7 +89,7 @@ endblock %} {% block meta %} {# description пишем под человека: 
       </aside>
     </div>
 
-    {# табы: кнопки переключают панели, скрипт в main.js #}
+    <!-- табы: кнопки переключают панели, скрипт в main.js -->
     <div class="car-tabs">
       <button class="car-tabs__btn car-tabs__btn--active" data-tab="overview">
         Обзор
@@ -164,7 +164,7 @@ endblock %} {% block meta %} {# description пишем под человека: 
       </p>
     </div>
 
-    {# перелинковка: похожие машины держат пользователя на сайте #} {% if
+    <!-- перелинковка: похожие машины держат пользователя на сайте --> {% if
     similar %}
     <section class="similar">
       <h2 class="section-title">Похожие автомобили</h2>

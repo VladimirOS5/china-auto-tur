@@ -2927,11 +2927,7 @@ body.no-scroll {
   background-position: center;
 }
 
-/* герой читаемый: убираем любые затемнения, оверлеи и залипшие анимации */
-.hero {
-  background: #0b0b0d url("../img/textures/ink-dark.jpg") right center / 55%
-    100% no-repeat !important;
-}
+
 .hero::before,
 .hero::after {
   display: none !important;
@@ -3837,3 +3833,347 @@ body {
     transition: none;
   }
 }
+
+/* фоны страниц */
+body {
+  background-color: #0b0b0d;
+  background-image:
+    linear-gradient(rgba(11, 11, 13, 0.72), rgba(11, 11, 13, 0.84)),
+    url("../img/textures/Bg3.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* верхний баннер */
+.banner,
+.hero {
+  min-height: 88vh;
+  padding: 60px 20px;
+  background-color: #f2f2f2;
+  background-image: url("../img/textures/Bg2.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-cards a {
+  display: block;
+  text-decoration: none;
+}
+
+.banner-cards .side,
+.banner-cards .main {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s ease;
+}
+
+.banner-cards img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-cards .side {
+  width: 300px;
+  height: 200px;
+  z-index: 1;
+}
+
+.banner-cards .main {
+  width: 430px;
+  height: 290px;
+  z-index: 3;
+  margin: 0 -45px;
+}
+
+.banner-cards .side:hover,
+.banner-cards .main:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .banner {
+    padding: 40px 16px;
+  }
+  .banner-cards {
+    flex-direction: column;
+  }
+  .banner-cards .side,
+  .banner-cards .main {
+    width: 90vw;
+    height: 56vw;
+    margin: 8px 0;
+  }
+}
+
+.sec.dark {
+  background: rgba(16, 16, 20, 0.82);
+}
+
+.page--login,
+.loginpage {
+  background-color: #0b0b0d;
+  background-image:
+    linear-gradient(rgba(11, 11, 13, 0.78), rgba(11, 11, 13, 0.88)),
+    url("../img/textures/Bg3.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.page--404,
+.lightpage {
+  background-color: #f2f2f5;
+  background-image: url("../img/textures/Bg1.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* меню-таблетки в шапке */
+.header {
+  background: #0a1128;
+  border: 0;
+  padding: 0;
+  backdrop-filter: none;
+}
+
+.topbar .container,
+.header .container {
+  max-width: 100%;
+  padding: 0 40px;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 72px;
+}
+
+.header__nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header__nav .nav-link,
+.header__actions .nav-link {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+
+.header__nav .nav-link:hover,
+.header__actions .nav-link:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.header__nav .nav-link--active {
+  background: #fff;
+  color: #0a1128;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__actions .btn--primary {
+  background: #e60000;
+  border-radius: 50px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0 24px;
+}
+
+/* верхняя полоса и общий контейнер */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.topbar {
+  height: auto;
+  min-height: 34px;
+  background: #162247;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #dbe3f5;
+  font-size: 13px;
+}
+
+.topbar__inner {
+  height: 34px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar__phone {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .topbar .container,
+  .header .container {
+    padding: 0 16px;
+  }
+}
+
+/* заголовок страницы О компании на общем фоне */
+.page-intro {
+  padding: 64px 0 16px;
+  background: transparent;
+}
+
+/* кнопки мессенджеров в Контактах в цвет шапки */
+.btn-navy {
+  background: #0a1128;
+  border: 1px solid #1e2d5a;
+  color: #fff;
+}
+
+.btn-navy:hover {
+  background: #162247;
+  border-color: #00a8ff;
+}
+
+/* каталог на главной: марки слева, карточки справа */
+.home-catalog {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.brand-sidebar {
+  background: rgba(11, 11, 13, 0.88);
+  border: 1px solid #2a2a33;
+  border-radius: 14px;
+  padding: 10px 8px;
+  max-height: 460px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 96px;
+}
+
+.brand-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: #f9fafc;
+  font-family: "Unbounded", "Montserrat", sans-serif;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.brand-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.brand-item.active {
+  color: #4d7cfe;
+  background: rgba(77, 124, 254, 0.12);
+}
+
+.home-cars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.layout .cards {
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.modal__close {
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.home-car-card {
+  background: #0d0d11;
+  border: 1px solid #2a2a33;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.home-car-card:hover {
+  transform: translateY(-4px);
+  border-color: #4d7cfe;
+}
+
+.home-car-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.home-car-card__title {
+  padding: 18px 16px;
+  text-align: center;
+  font-family: "Unbounded", "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .home-catalog {
+    grid-template-columns: 1fr;
+  }
+  .brand-sidebar {
+    position: static;
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-cars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

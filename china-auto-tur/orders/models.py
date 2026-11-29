@@ -8,7 +8,7 @@ class Order(models.Model):
     STATUS = [("new", "Новая"), ("calc", "Расчёт"), ("contract", "Договор"),
               ("buy", "Выкуп"), ("ship", "Логистика"), ("customs", "Таможня"),
               ("done", "Выдана"), ("cancel", "Отменена")]
-    car = models.ForeignKey(Car, on_delete=models.PROTECT, related_name="orders")
+    car = models.ForeignKey(Car, on_delete=models.PROTECT, related_name="orders", null=True, blank=True)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
                              null=True, blank=True, related_name="orders")
     trim = models.ForeignKey(Trim, on_delete=models.SET_NULL, null=True, blank=True)
