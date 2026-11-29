@@ -1,6 +1,25 @@
-// бургер
-var burger = document.getElementById('burger'), mob = document.getElementById('mobmenu');
-if (burger) burger.onclick = function () { mob.classList.toggle('open'); };
+// бургер и мобильное меню
+var burger = document.getElementById('burger');
+var mob = document.getElementById('mobile-menu') || document.getElementById('mobmenu');
+var menuClose = document.getElementById('menu-close');
+function toggleMobMenu(open) {
+  if (!mob) return;
+  var state = typeof open === 'boolean' ? open : !mob.classList.contains('open');
+  mob.classList.toggle('open', state);
+  if (burger) burger.classList.toggle('open', state);
+  document.body.classList.toggle('no-scroll', state);
+}
+if (burger && mob) {
+  burger.onclick = function () { toggleMobMenu(); };
+}
+if (menuClose) {
+  menuClose.onclick = function () { toggleMobMenu(false); };
+}
+if (mob) {
+  mob.querySelectorAll('a, [data-modal-open]').forEach(function (el) {
+    el.addEventListener('click', function () { toggleMobMenu(false); });
+  });
+}
 
 // модалки
 function openM(id) {

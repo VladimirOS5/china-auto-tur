@@ -3845,15 +3845,16 @@ body {
   background-attachment: fixed;
 }
 
-/* верхний баннер */
+/* верхний баннер с автоподгонкой фона под разрешение экрана */
 .banner,
 .hero {
-  min-height: 88vh;
-  padding: 60px 20px;
+  min-height: clamp(380px, 46vw, 760px);
+  padding: clamp(36px, 5vw, 64px) 20px;
   background-color: #f2f2f2;
   background-image: url("../img/textures/Bg2.png");
   background-size: cover;
-  background-position: center;
+  background-position: center center;
+  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4161,19 +4162,312 @@ body {
   font-weight: 600;
 }
 
+@media (max-width: 1024px) {
+  body {
+    background-attachment: scroll;
+  }
+  .header__nav {
+    display: none;
+  }
+  .burger {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .burger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+    border-radius: 2px;
+  }
+  .mobile-menu {
+    overflow-y: auto;
+    gap: 16px;
+    padding: 20px;
+  }
+  .mobile-menu__nav a {
+    height: 48px;
+    font-size: 16px;
+  }
+  .mobile-menu__close {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .banner-cards .side {
+    width: 220px;
+    height: 150px;
+  }
+  .banner-cards .main {
+    width: 320px;
+    height: 220px;
+    margin: 0 -30px;
+  }
+  .news-banner span {
+    font-size: 26px;
+  }
+  .layout,
+  .carlayout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .filters,
+  .buy {
+    position: static;
+  }
+  .layout .cards {
+    max-height: 65vh;
+    overflow-y: auto;
+    padding-right: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+
 @media (max-width: 900px) {
   .home-catalog {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
   .brand-sidebar {
     position: static;
-    max-height: 220px;
+    max-height: none;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .brand-item {
+    width: auto;
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 8px 14px;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  .banner,
+  .hero {
+    min-height: auto;
+    padding: 28px 16px 36px;
+    background-size: cover;
+    background-position: center center;
+  }
+  .banner-cards {
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+  }
+  .banner-cards .side,
+  .banner-cards .main {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: 6px 0;
+  }
+  .news-banner {
+    margin-top: 12px;
+    padding: 10px 28px;
+  }
+  .news-banner span {
+    font-size: 22px;
+    letter-spacing: 2px;
   }
 }
 
 @media (max-width: 640px) {
+  .wrap,
+  .container,
+  .topbar .container,
+  .header .container {
+    padding: 0 16px;
+  }
+  .topbar__inner {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .header__inner {
+    height: 60px;
+    gap: 10px;
+  }
+  .logo {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .header__actions {
+    gap: 8px;
+  }
+  .header__actions .btn--primary {
+    display: none;
+  }
+  .header__actions .nav-link {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .sec {
+    padding: 32px 0;
+  }
+  .page-intro {
+    padding: 32px 0 12px;
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: 21px;
+    line-height: 1.25;
+    margin: 22px 0 12px;
+  }
+  .head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .home-cars-grid {
     grid-template-columns: 1fr;
+    max-height: 62vh;
+    overflow-y: auto;
+    padding-right: 6px;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
   }
+  .home-car-card img {
+    height: 200px;
+  }
+  .home-car-card__title {
+    font-size: 17px;
+    padding: 14px;
+  }
+  .bigphoto {
+    height: 240px;
+  }
+  .mini {
+    flex-direction: column;
+  }
+  .mini img {
+    width: 100%;
+    height: 160px;
+  }
+  .progress {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .tiles,
+  .tiles.four {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .total.big {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 16px;
+  }
+  .total.big b {
+    font-size: 24px;
+  }
+  .branches {
+    grid-template-columns: 1fr;
+  }
+  .social-links .btn {
+    flex: 1 1 auto;
+  }
+  .kv.table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  .kv.table td,
+  .kv.table th {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .loginpage {
+    padding: 16px;
+  }
+  .loginbox {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+  .modal {
+    padding: 12px;
+  }
+  .modal__box,
+  .box {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  .footer {
+    padding: 32px 0 20px;
+    margin-top: 24px;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header__actions .nav-link {
+    display: none;
+  }
+  .tiles,
+  .tiles.four {
+    grid-template-columns: 1fr;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+.header .burger {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.header .burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+  border-radius: 2px;
 }
 
