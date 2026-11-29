@@ -5,6 +5,7 @@ from .models import HeroSlide
 from blog.models import Article
 from catalog.models import Brand, Car
 from config.utils import digits_ok
+from orders.models import Order
 from .models import Message
 
 
@@ -30,6 +31,12 @@ def callback(request):
     phone = request.POST.get("phone", "").strip()
     if digits_ok(phone):
         Message.objects.create(kind="callback", phone=phone)
+        Order.objects.create(
+            user=request.user if request.user.is_authenticated else None,
+            name="Обратный звонок",
+            phone=phone,
+            comment="Запрос звонка с главной",
+        )
         return redirect(reverse("home") + "?sent=1")
     return redirect("home")
 
@@ -54,6 +61,12 @@ def contacts(request):
                 name=form["name"],
                 phone=form["phone"],
                 text=form.get("text", ""),
+            )
+            Order.objects.create(
+                user=request.user if request.user.is_authenticated else None,
+                name=form["name"].strip(),
+                phone=form["phone"].strip(),
+                comment=form.get("text", ""),
             )
             return redirect(reverse("contacts") + "?sent=1")
     return render(
