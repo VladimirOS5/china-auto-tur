@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Новая новость — China Auto Tur{% endblock %}
+{% block content %}
+<section class="sec">
+  <div class="wrap narrow">
+    <nav class="crumbs"><a href="/">Главная</a> / <a href="/news/">Новости</a> / <span>Публикация</span></nav>
+    <h1>Опубликовать новость</h1>
+    <form method="post" class="form">
+      {% csrf_token %}
+      {% if error %}<p class="err">{{ error }}</p>{% endif %}
+      <label>Заголовок</label>
+      <input name="title" value="{{ form.title }}" placeholder="Например: Новые поступления Zeekr и Li Auto в 2026 году" required />
+      <label>Краткое описание (лид)</label>
+      <textarea name="lead" rows="2" placeholder="Короткий анонс для карточки новости">{{ form.lead }}</textarea>
+      <label>Текст новости</label>
+      <textarea name="body" rows="8" placeholder="Основной текст новости (поддерживается HTML)" required>{{ form.body }}</textarea>
+      <div class="row" style="margin-top: 16px;">
+        <button class="btn" type="submit">Опубликовать</button>
+        <a class="btn ghost" href="/news/">Отмена</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -2,7 +2,10 @@
 {% block title %}Блог об авто из Китая статьи и новости china-auto-tur{% endblock %}
 {% block content %}<section class="sec"><div class="wrap">
   <nav class="crumbs"><a href="/">Главная</a> / <span>Новости</span></nav>
-  <h1>Новости и статьи об импорте авто</h1>
+  <div class="head">
+    <h1>Новости и статьи об импорте авто</h1>
+    {% if can_post %}<a class="btn" href="/news/add/">+ Опубликовать новость</a>{% endif %}
+  </div>
   <div class="cards">{% for a in articles %}<a class="news" href="/news/{{ a.slug }}/"><div class="cover"></div><time>{{ a.published|date:"d.m.Y" }}</time><h3>{{ a.title }}</h3><p>{{ a.lead|truncatewords:16 }}</p></a>{% empty %}<div class="news"><div class="cover"></div><h3>Раздел в разработке</h3><p>Скоро здесь появятся свежие новости, обзоры китайских авто и разборы условий доставки.</p></div>{% endfor %}</div>
   {% if not articles %}<div class="row" style="margin-top:20px"><a class="btn" href="/catalog/">Перейти в каталог</a></div>{% endif %}
 </div></section>{% endblock %}

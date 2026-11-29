@@ -18,7 +18,11 @@
     {% empty %}<tr><td colspan="6" class="muted">Заявок пока нет</td></tr>{% endfor %}
     </tbody>
   </table>
-  {% if not manager %}
+  {% if manager %}
+  <div class="row" style="margin-top: 16px;">
+    <a class="btn" href="/news/add/">Опубликовать новость</a>
+  </div>
+  {% else %}
   <div class="row">
     <a class="btn" href="/catalog/">Новая заявка</a>
     <a class="btn" href="/purchases/">Мои закупки</a>
