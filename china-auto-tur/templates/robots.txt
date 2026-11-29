@@ -1,8 +1,10 @@
 User-agent: *
 Disallow: /admin/
-Disallow: /login/
-Disallow: /cabinet/
+Disallow: /accounts/
+Disallow: /purchases/
 Disallow: /order/
 Disallow: /quick/
 Disallow: /callback/
+Disallow: /news/add/
+Clean-param: brand&low&high&sort /catalog/
 Sitemap: {{ base }}/sitemap.xml

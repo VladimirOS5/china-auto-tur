@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Авто из Китая под ключ — подбор, выкуп и доставка за 30 дней{% endblock %}
+{% block title %}Авто из Китая под ключ подбор и доставка за 30 дней{% endblock %}
 
-{% block desc %}Подберём и доставим автомобиль из Китая под ключ. Цена известна заранее: таможня, логистика и комиссия. Гарантия 2 года.{% endblock %}
+{% block desc %}Подберём и доставим автомобиль из Китая под ключ за 30 дней. Цена известна заранее с таможней, логистикой и комиссией. Гарантия 2 года.{% endblock %}
+{% block keywords %}авто из Китая, купить авто из Китая, доставка авто из Китая под ключ, каталог китайских авто{% endblock %}
 
 {% block content %}
 <section class="banner">
@@ -50,7 +51,7 @@
         {% for car in all_cars %}
           <a class="home-car-card" href="/catalog/{{ car.slug }}/" data-brand="{{ car.brand_id }}">
             {% if car.photo %}
-              <img src="{% static car.photo %}" alt="{{ car.brand.name }} {{ car.name }}">
+              <img src="{% static car.photo %}" alt="{{ car.brand.name }} {{ car.name }} из Китая" loading="lazy" decoding="async">
             {% else %}
               <div class="noimg">Нет фото</div>
             {% endif %}

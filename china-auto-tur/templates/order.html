@@ -1,9 +1,10 @@
 {% extends 'base.html' %}{% load static %}
-{% block title %}Заказ автомобиля из Китая заявка и расчёт под ключ{% endblock %}
+{% block title %}Заказ {{ car.brand.name }} {{ car.name }} из Китая заявка под ключ{% endblock %}
+{% block desc %}Оформите заявку на покупку и доставку {{ car.brand.name }} {{ car.name }} из Китая под ключ. Выбор комплектации, опций и точный расчёт.{% endblock %}
 {% block content %}
 <section class="sec"><div class="wrap">
-  <nav class="crumbs"><a href="/">Главная</a> / <a href="/catalog/">Каталог</a> / <span>Заказ</span></nav>
-  <h1>Оформление заказа</h1>
+  <nav class="crumbs"><a href="/">Главная</a> / <a href="/catalog/">Каталог</a> / <a href="/catalog/{{ car.slug }}/">{{ car.brand.name }} {{ car.name }}</a> / <span>Заказ</span></nav>
+  <h1>Заявка на заказ {{ car.brand.name }} {{ car.name }} из Китая</h1>
   <div class="progress"><span class="done">1 Авто</span><span class="active">2 Контакты</span><span>3 Подтверждение</span></div>
   <form method="post" class="carlayout">{% csrf_token %}
     <aside class="buy">

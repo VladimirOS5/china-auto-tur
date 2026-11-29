@@ -7,7 +7,7 @@
   <div class="container">
     <h1 class="cabinet__title">Очередь заявок</h1>
 
-    {# фильтр-ряд: поиск по имени и статус, оба значения уходят в GET #}
+    <!-- фильтр по имени и статусу -->
     <form method="get" class="filter-row">
       <input
         class="field field--search"
@@ -56,8 +56,7 @@
           </td>
           <td>{{ o.car.brand.name_ru }} {{ o.car.name }}</td>
           <td>
-            {# своя мини-форма на каждую строку: сменил статус — сразу сохранил
-            #}
+            <!-- смена статуса в строке -->
             <form method="post" class="status-form">
               {% csrf_token %}
               <input type="hidden" name="order_id" value="{{ o.id }}" />

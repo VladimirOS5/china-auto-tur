@@ -1,5 +1,4 @@
-{% load static %} {# карточка авто: одна ссылка на всю карточку, ссылочный вес
-не делим #}
+{% load static %} <!-- карточка авто -->
 <a href="{% url 'catalog:card' car.slug %}" class="car-card">
   {% if car.photo %}
   <img

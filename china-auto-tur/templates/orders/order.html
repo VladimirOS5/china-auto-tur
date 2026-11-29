@@ -20,7 +20,7 @@
 
         <h1 class="order-page__title">Оформление заказа автомобиля из Китая</h1>
 
-        {# прогресс: первый шаг пройден выбором машины, второй заполняем сейчас #}
+        <!-- шаги оформления -->
         <div class="order-progress">
             <div class="order-progress__step order-progress__step--done"><span>1</span>Авто</div>
             <div class="order-progress__line"></div>
@@ -29,7 +29,7 @@
             <div class="order-progress__step"><span>3</span>Подтверждение</div>
         </div>
 
-        {# одна форма на обе колонки: сводка слева тоже участвует в отправке #}
+        <!-- форма заказа -->
         <form method="post" class="order-page__layout">
             {% csrf_token %}
 

@@ -1,6 +1,5 @@
 {% extends 'base.html' %} {% load static %} {% block title %}Авто из Китая под
-ключ подбор выкуп и доставка china-auto-tur{% endblock %} {% block meta %} {#
-description пишем под человека: цена, срок, выгода — это работает на сниппет #}
+ключ подбор выкуп и доставка china-auto-tur{% endblock %} {% block meta %} <!-- мета-теги главной -->
 <meta
   name="description"
   content="Подберём и доставим автомобиль из Китая под ключ за 30 дней. Цена известна заранее: таможня, логистика и комиссия. 500+ доставленных авто. Оставьте заявку — перезвоним за 15 минут."
@@ -10,8 +9,7 @@ description пишем под человека: цена, срок, выгода
   content="авто из Китая, купить авто из Китая, автомобиль из Китая под ключ, подбор авто из Китая, каталог авто из Китая"
 />
 <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}/" />
-{% endblock %} {% block content %} {# герой: текстура со scrim-градиентом,
-ключевая фраза в H1 в самом верху #}
+{% endblock %} {% block content %} <!-- первый экран -->
 <section class="hero">
   <div class="container hero__inner">
     <div class="hero__content">
@@ -64,7 +62,7 @@ description пишем под человека: цена, срок, выгода
   </div>
 </section>
 
-{# бренды: вся плитка — одна ссылка на каталог с фильтром по бренду #}
+<!-- марки авто -->
 <section class="brands">
   <div class="container">
     <div class="section-head">
@@ -84,7 +82,7 @@ description пишем под человека: цена, срок, выгода
   </div>
 </section>
 
-{# популярные авто: карточка из общего include, одна ссылка на всю карточку #}
+<!-- популярные модели -->
 <section class="popular">
   <div class="container">
     <div class="section-head">
@@ -137,7 +135,7 @@ description пишем под человека: цена, срок, выгода
   </div>
 </section>
 
-{# новости: карточка целиком одна ссылка, анкор раздела — ключевая фраза #}
+<!-- новости -->
 <section class="news">
   <div class="container">
     <div class="section-head">
@@ -200,7 +198,7 @@ description пишем под человека: цена, срок, выгода
   </div>
 </section>
 
-{# CTA: форма обратного звонка, согласие действием со ссылкой на политику #}
+<!-- обратный звонок -->
 <section class="cta">
   <div class="container">
     <div class="cta-panel">

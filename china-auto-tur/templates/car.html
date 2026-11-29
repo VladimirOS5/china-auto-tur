@@ -1,5 +1,8 @@
 {% extends 'base.html' %}{% load static %}
-{% block title %}{{ car.brand.name }} {{ car.name }} купить из Китая цена и комплектации{% endblock %}
+{% block title %}{{ car.brand.name }} {{ car.name }} купить из Китая цена {{ car.price_cny|floatformat:0 }} ¥{% endblock %}
+{% block desc %}Купить {{ car.brand.name }} {{ car.name }} {{ car.year }} из Китая под ключ от {{ car.price_cny|floatformat:0 }} ¥. Мощность {{ car.power }} л.с., запас хода {{ car.range_km }} км, доставка 30 дней.{% endblock %}
+{% block keywords %}{{ car.brand.name }} {{ car.name }}, купить {{ car.brand.name }} {{ car.name }} из Китая, {{ car.brand.name }} цена, доставка из Китая{% endblock %}
+{% block meta %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"{{ car.brand.name }} {{ car.name }}","brand":{"@type":"Brand","name":"{{ car.brand.name }}"},"offers":{"@type":"Offer","priceCurrency":"CNY","price":"{{ car.price_cny|floatformat:0 }}","availability":"https://schema.org/InStock"}}</script>{% endblock %}
 {% block content %}
 <section class="sec"><div class="wrap">
   <nav class="crumbs"><a href="/">Главная</a> / <a href="/catalog/">Каталог</a> / <a href="/catalog/?brand={{ car.brand_id }}">{{ car.brand.name }}</a> / <span>{{ car.name }}</span></nav>
@@ -22,7 +25,8 @@
   <h2>Обзор {{ car.brand.name }} {{ car.name }}</h2>
   <p class="muted">{{ car.description|default:"Описание появится позже." }}</p>
   <h2>Доставка под ключ</h2>
-  <p class="muted">Выкуп, осмотр байером, логистика, таможня и передача ключей за 30+ дней. Цена под ключ фиксируется в договоре.</p>
+  <p class="muted">Выкуп, осмотр байером, логистика, таможня и передача ключей за 30+ дней. Вы можете <a class="link" href="/calc/">рассчитать стоимость авто из Китая под ключ</a> или сразу <a class="link" href="/order/?car={{ car.slug }}">оформить заказ на {{ car.brand.name }} {{ car.name }}</a>.</p>
   {% if similar %}<h2>Похожие автомобили</h2><div class="cards">{% for car in similar %}{% include 'card.html' %}{% endfor %}</div>{% endif %}
+  {% if recent_cars %}<h2>Вы недавно просматривали</h2><div class="cards">{% for car in recent_cars %}{% include 'card.html' %}{% endfor %}</div>{% endif %}
 </div></section>
 {% endblock %}

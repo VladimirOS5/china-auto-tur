@@ -99,6 +99,16 @@ def sitemap(request):
     )
 
 
+def llms_txt(request):
+    base = f"{request.scheme}://{request.get_host()}"
+    return render(
+        request,
+        "llms.txt",
+        {"base": base, "cars": Car.objects.select_related("brand").all()},
+        content_type="text/plain; charset=utf-8",
+    )
+
+
 def handler404(request, exception=None):
     # своя страница 404 вместо стандартной заглушки Django
     return render(request, "404.html", status=404)

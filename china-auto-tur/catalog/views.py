@@ -53,7 +53,16 @@ def catalog(request):
 def car_page(request, slug):
     car = get_object_or_404(Car, slug=slug)
     similar = Car.objects.filter(brand=car.brand).exclude(pk=car.pk)[:3]
-    return render(request, "car.html", {"car": car, "similar": similar})
+    viewed = request.session.get("viewed_cars", [])
+    recent_ids = [cid for cid in viewed if cid != car.pk][:3]
+    recent_cars = list(Car.objects.filter(pk__in=recent_ids).select_related("brand"))
+    recent_cars.sort(key=lambda c: recent_ids.index(c.pk))
+    request.session["viewed_cars"] = [car.pk] + [cid for cid in viewed if cid != car.pk][:5]
+    return render(
+        request,
+        "car.html",
+        {"car": car, "similar": similar, "recent_cars": recent_cars},
+    )
 
 
 @login_required

@@ -1,6 +1,5 @@
 {% extends 'base.html' %} {% load static %} {% block title %}Каталог автомобилей
-из Китая цены и комплектации{% endblock %} {% block meta %} {# Мета-теги для
-SEO: description влияет на сниппет и поведенческие факторы #}
+из Китая цены и комплектации{% endblock %} {% block meta %} <!-- мета-теги каталога -->
 <meta
   name="description"
   content="Каталог автомобилей из Китая: Zeekr, BYD, Li Auto, Nio. Цены от производителя, доставка под ключ за 30 дней. Более 500 доставленных авто."
@@ -12,17 +11,17 @@ SEO: description влияет на сниппет и поведенческие 
 {% endblock %} {% block content %}
 <section class="catalog">
   <div class="container">
-    {# Хлебные крошки для перелинковки и удобства пользователя #}
+    <!-- хлебные крошки -->
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a href="/" class="breadcrumbs__link">Главная</a>
       <span class="breadcrumbs__separator">/</span>
       <span class="breadcrumbs__current">Каталог</span>
     </nav>
 
-    {# H1 с ключевой фразой — требование SEO #}
+    <!-- заголовок страницы -->
     <h1 class="catalog__title">Каталог автомобилей из Китая</h1>
 
-    {# Счётчик найденных машин #}
+    <!-- счётчик моделей -->
     <p class="catalog__count">
       {% if cars %} Найдено {{ cars|length }} {{
       cars|length|pluralize:"автомобиль,автомобиля,автомобилей" }} {% else %}
@@ -30,12 +29,12 @@ SEO: description влияет на сниппет и поведенческие 
     </p>
 
     <div class="catalog__layout">
-      {# Сайдбар с брендами — фильтр по бренду #}
+      <!-- фильтр по брендам -->
       <aside class="catalog__sidebar">
         <h2 class="sidebar__title">Бренды</h2>
         <ul class="brand-list">
           <li class="brand-list__item">
-            {# Ссылка на сброс фильтра (все машины) #}
+            <!-- сброс фильтра -->
             <a
               href="{% url 'catalog:list' %}"
               class="brand-list__link {% if not current_brand %}active{% endif %}"
@@ -45,7 +44,7 @@ SEO: description влияет на сниппет и поведенческие 
           </li>
           {% for brand in brands %}
           <li class="brand-list__item">
-            {# Передаем ID бренда в GET-параметр #}
+            <!-- список брендов -->
             <a
               href="?brand={{ brand.id }}"
               class="brand-list__link {% if current_brand == brand.id|stringformat:'i' %}active{% endif %}"
@@ -57,9 +56,9 @@ SEO: description влияет на сниппет и поведенческие 
         </ul>
       </aside>
 
-      {# Основная область с машинами #}
+      <!-- список автомобилей -->
       <div class="catalog__main">
-        {# Тулбар сортировки #}
+        <!-- сортировка -->
         <div class="catalog__toolbar">
           <select
             class="toolbar__select"
@@ -84,13 +83,11 @@ SEO: description влияет на сниппет и поведенческие 
           </div>
         </div>
 
-        {# Сетка машин #}
+        <!-- сетка карточек -->
         <div class="catalog__grid">
-          {% if cars %} {% for car in cars %} {# SEO ПРАВИЛО: Вся карточка — это
-          ОДНА ссылка. Никаких кнопок "подробнее" внутри, чтобы ссылочный вес не
-          делился #}
+          {% if cars %} {% for car in cars %} <!-- карточка авто -->
           <a href="{% url 'catalog:card' car.slug %}" class="car-card">
-            {% if car.photo %} {# Путь к фото склеиваем с папкой static #}
+            {% if car.photo %} <!-- фото авто -->
             <img
               src="{% static car.photo %}"
               alt="{{ car.brand_name }} {{ car.name }} купить из Китая"
@@ -106,12 +103,12 @@ SEO: description влияет на сниппет и поведенческие 
             {% endif %}
 
             <div class="car-card__body">
-              {# Бренд над названием — мелкий,uppercase #}
+              <!-- бренд и модель -->
               <span class="car-card__brand">{{ car.brand_name }}</span>
 
               <h3 class="car-card__title">{{ car.name }}</h3>
 
-              {# Мини-таблица характеристик #}
+              <!-- характеристики -->
               <div class="car-card__specs">
                 <div class="spec">
                   <span class="spec__label">Мощность</span>
@@ -129,7 +126,7 @@ SEO: description влияет на сниппет и поведенческие 
                 </div>
               </div>
 
-              {# Подвал карточки: год и цена #}
+              <!-- год и цена -->
               <div class="car-card__footer">
                 <span class="car-card__year">{{ car.year }} год</span>
                 <span class="car-card__price">
@@ -138,7 +135,7 @@ SEO: description влияет на сниппет и поведенческие 
               </div>
             </div>
           </a>
-          {% endfor %} {% else %} {# Пустое состояние #}
+          {% endfor %} {% else %} <!-- пустой результат -->
           <div class="catalog__empty">
             <span class="icon icon--large">search</span>
             <h3>По выбранному фильтру автомобили не найдены</h3>
@@ -153,7 +150,7 @@ SEO: description влияет на сниппет и поведенческие 
           {% endif %}
         </div>
 
-        {# Пагинация — если машин много #} {% if cars|length > 12 %}
+        <!-- пагинация --> {% if cars|length > 12 %}
         <nav class="pagination" aria-label="Навигация по страницам">
           <a href="?page=1" class="pagination__link pagination__link--active"
             >1</a
@@ -166,8 +163,7 @@ SEO: description влияет на сниппет и поведенческие 
             <span class="icon">chevron_right</span>
           </a>
         </nav>
-        {% endif %} {# Блок перелинковки "Вы смотрели" — требование SEO для
-        удержания пользователя #} {% if cars %}
+        {% endif %} <!-- вы недавно просматривали --> {% if cars %}
         <section class="recently-viewed">
           <h2 class="section-title">Вы смотрели</h2>
           <div class="recently-viewed__grid">
