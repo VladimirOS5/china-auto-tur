@@ -3,7 +3,7 @@ from django.http import JsonResponse
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.views.decorators.http import require_POST
-from .models import HeroSlide, Message, Poll, PollOption
+from .models import BannerSlide, Message, Poll, PollOption
 from blog.models import Article
 from catalog.models import Brand, Car
 from config.utils import digits_ok
@@ -37,7 +37,7 @@ def _poll_payload(poll):
 
 
 def home(request):
-    slides = HeroSlide.objects.filter(active=True)[:3]
+    slides = BannerSlide.objects.filter(active=True)[:3]
     all_cars = Car.objects.select_related("brand").all()
     poll = _get_active_poll()
     poll_total, poll_options = _poll_payload(poll)

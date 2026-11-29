@@ -1,0 +1,9 @@
+{
+  "include": ["china-auto-tur"],
+  "exclude": ["china-auto-tur/venv", "**/migrations"],
+  "extraPaths": ["china-auto-tur"],
+  "typeCheckingMode": "basic",
+  "reportAttributeAccessIssue": "none",
+  "reportArgumentType": "none",
+  "reportGeneralTypeIssues": "none"
+}

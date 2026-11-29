@@ -9,21 +9,21 @@ china-auto-tur импорт автомобилей из Китая{% endblock %}
   content="о компании china-auto-tur, импорт авто из Китая, доставка авто из Китая компания"
 />
 {% endblock %} {% block content %}
-<section class="about-hero">
-  <div class="container hero__inner">
-    <div class="hero__content">
-      <span class="hero__badge">О компании</span>
-      <h1 class="hero__title">О компании China Auto Tur</h1>
-      <p class="hero__lead">
+<section class="about-intro">
+  <div class="container top-block__inner">
+    <div class="top-block__content">
+      <span class="top-block__badge">О компании</span>
+      <h1 class="top-block__title">О компании China Auto Tur</h1>
+      <p class="top-block__lead">
         Мы возим автомобили из Китая с 2019 года: свой офис в Москве, свои
         байеры в Китае и прозрачный расчёт под ключ до подписания договора.
       </p>
     </div>
-    {% if hero_car.photo %}
+    {% if featured_car.photo %}
     <img
-      src="{% static hero_car.photo %}"
+      src="{% static featured_car.photo %}"
       alt="Автомобиль из Китая под ключ"
-      class="hero__photo"
+      class="top-block__photo"
       width="640"
       height="420"
     />

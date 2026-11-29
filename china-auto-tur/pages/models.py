@@ -22,9 +22,9 @@ class Message(models.Model):
         return f"{self.get_kind_display()} {self.phone}"
 
 
-class HeroSlide(models.Model):
+class BannerSlide(models.Model):
     title = models.CharField("Название", max_length=100, blank=True)
-    photo = models.ImageField("Фото авто", upload_to="hero/")
+    photo = models.ImageField("Фото авто", upload_to="slides/")
     order = models.PositiveIntegerField("Порядок", default=1)
     active = models.BooleanField("Показывать на сайте", default=True)
 

@@ -10,16 +10,16 @@
 />
 <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}/" />
 {% endblock %} {% block content %} <!-- первый экран -->
-<section class="hero">
-  <div class="container hero__inner">
-    <div class="hero__content">
-      <span class="hero__badge">Импорт авто из Китая</span>
-      <h1 class="hero__title">Автомобили из Китая под ключ</h1>
-      <p class="hero__lead">
+<section class="top-block">
+  <div class="container top-block__inner">
+    <div class="top-block__content">
+      <span class="top-block__badge">Импорт авто из Китая</span>
+      <h1 class="top-block__title">Автомобили из Китая под ключ</h1>
+      <p class="top-block__lead">
         Поможем купить и пригнать автомобиль: подбор, выкуп, таможня и доставка
         за 30 дней. Цена под ключ известна до оплаты.
       </p>
-      <div class="hero__actions">
+      <div class="top-block__actions">
         <button
           type="button"
           class="btn btn--fire btn--l"
@@ -31,7 +31,7 @@
           >Смотреть каталог</a
         >
       </div>
-      <div class="hero__stats">
+      <div class="top-block__stats">
         <div class="stat">
           <span class="stat__num">500+</span
           ><span class="stat__label">авто доставлено</span>
@@ -54,7 +54,7 @@
     <img
       src="{% static cars.0.photo %}"
       alt="Автомобиль из Китая под ключ"
-      class="hero__photo"
+      class="top-block__photo"
       width="576"
       height="480"
     />
@@ -182,7 +182,7 @@
         <span class="youtube-panel__caption">Новый выпуск · 12:40</span>
       </div>
       <div class="youtube-panel__body">
-        <span class="hero__badge">YouTube</span>
+        <span class="top-block__badge">YouTube</span>
         <h2 class="section-title">Наш канал на YouTube</h2>
         <p>
           Обзоры авто, поездки на заводы и реальные истории клиентов. Новые
@@ -203,7 +203,7 @@
   <div class="container">
     <div class="cta-panel">
       <div class="cta-panel__text">
-        <span class="hero__badge">Бесплатная консультация</span>
+        <span class="top-block__badge">Бесплатная консультация</span>
         <h2 class="section-title">Нужна помощь с выбором?</h2>
         <p>
           Оставьте номер — перезвоним за 15 минут и подберём автомобиль под ваш
