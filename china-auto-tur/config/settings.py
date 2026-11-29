@@ -3,7 +3,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "china-auto-tur-local-dev-key"
 DEBUG = True
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "audacity-alive-endowment.ngrok-free.dev"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
