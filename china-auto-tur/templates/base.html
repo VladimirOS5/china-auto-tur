@@ -12,7 +12,7 @@
   <meta property="og:title" content="{% block og_title %}China Auto Tur — автомобили из Китая под ключ{% endblock %}" />
   <meta property="og:description" content="{% block og_desc %}Подбор, выкуп и доставка автомобилей из Китая под ключ за 30 дней.{% endblock %}" />
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}" />
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=8" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=9" />
   {% block meta %}{% endblock %}
 </head>
 <body>
@@ -131,9 +131,15 @@
         <div class="footer__col">
           <span class="footer__title">Контакты</span>
           <a href="tel:+74950000000">+7 (495) 000-00-00</a>
-          <a href="mailto:hello@china-auto-tur.ru">hello@china-auto-tur.ru</a>
-          <span class="footer__addr"><span class="icon">pin_drop</span>Москва, Пресненская наб., 12</span>
-          <span class="footer__addr"><span class="icon">schedule</span>Пн–Вс: 9:00–21:00 (МСК)</span>
+          <a href="mailto:chine-auto-tur@mail.ru">chine-auto-tur@mail.ru</a>
+          <div class="footer__info">
+            <span class="footer__label">АДРЕСА</span>
+            <span class="footer__addr">Москва, Пресненская наб., 12</span>
+          </div>
+          <div class="footer__info">
+            <span class="footer__label">ГРАФИК РАБОТЫ</span>
+            <span class="footer__addr">Пн–Вс: 9:00–21:00 (МСК)</span>
+          </div>
         </div>
       </div>
       <div class="footer__bottom">
@@ -187,6 +193,6 @@
     </div>
   </div>
 
-  <script src="{% static 'js/main.js' %}?v=8"></script>
+  <script src="{% static 'js/main.js' %}?v=9"></script>
 </body>
 </html>
