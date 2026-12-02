@@ -25,11 +25,12 @@
   {% if manager %}
   <div class="row" style="margin-top: 16px;">
     <a class="btn" href="/news/add/">Опубликовать новость</a>
+    <a class="btn" href="/purchases/">Все закупки</a>
   </div>
   {% else %}
   <div class="row">
     <a class="btn" href="/catalog/">Новая заявка</a>
-    <a class="btn" href="/purchases/">Мои закупки</a>
+    {% if buyer %}<a class="btn" href="/purchases/">Мои закупки</a>{% endif %}
   </div>
   {% endif %}
 </div></section>{% endblock %}

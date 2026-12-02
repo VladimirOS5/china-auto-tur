@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% block title %}Каталог автомобилей из Китая цены и комплектации{% endblock %}
-{% block desc %}Каталог автомобилей из Китая с ценами в юанях и характеристиками. Фильтр по марке, бюджету и году выпуска, заказ под ключ.{% endblock %}
-{% block keywords %}каталог авто из Китая, цены на китайские авто, купить электромобиль из Китая, Zeekr, BYD, Li Auto{% endblock %}
+{% block title %}{% if active_brand %}Купить {{ active_brand.name }} из Китая — каталог и цены{% else %}Каталог автомобилей из Китая цены и комплектации{% endif %}{% endblock %}
+{% block desc %}{% if active_brand %}Модели {{ active_brand.name }} из Китая под ключ: актуальные цены в юанях, характеристики и доставка за 30 дней.{% else %}Каталог автомобилей из Китая с ценами в юанях и характеристиками. Фильтр по марке, бюджету и году выпуска, заказ под ключ.{% endif %}{% endblock %}
+{% block keywords %}{% if active_brand %}{{ active_brand.name }} из Китая, купить {{ active_brand.name }}, цены {{ active_brand.name }}{% else %}каталог авто из Китая, цены на китайские авто, купить электромобиль из Китая, Zeekr, BYD, Li Auto{% endif %}{% endblock %}
 {% block content %}
 <section class="sec"><div class="wrap">
-  <nav class="crumbs"><a href="/">Главная</a> / <span>Каталог</span></nav>
-  <h1>Каталог автомобилей из Китая</h1>
+  <nav class="crumbs"><a href="/">Главная</a> / {% if active_brand %}<a href="/catalog/">Каталог</a> / <span>{{ active_brand.name }}</span>{% else %}<span>Каталог</span>{% endif %}</nav>
+  <h1>{% if active_brand %}Каталог автомобилей {{ active_brand.name }} из Китая{% else %}Каталог автомобилей из Китая{% endif %}</h1>
   <p class="muted">Найдено {{ cars|length }}</p>
   <div class="layout">
     <aside class="filters">

@@ -2,7 +2,7 @@
 {% block title %}{{ car.brand.name }} {{ car.name }} купить из Китая цена {{ car.price_cny|floatformat:0 }} ¥{% endblock %}
 {% block desc %}Купить {{ car.brand.name }} {{ car.name }} {{ car.year }} из Китая под ключ от {{ car.price_cny|floatformat:0 }} ¥. Мощность {{ car.power }} л.с., запас хода {{ car.range_km }} км, доставка 30 дней.{% endblock %}
 {% block keywords %}{{ car.brand.name }} {{ car.name }}, купить {{ car.brand.name }} {{ car.name }} из Китая, {{ car.brand.name }} цена, доставка из Китая{% endblock %}
-{% block meta %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"{{ car.brand.name }} {{ car.name }}","brand":{"@type":"Brand","name":"{{ car.brand.name }}"},"offers":{"@type":"Offer","priceCurrency":"CNY","price":"{{ car.price_cny|floatformat:0 }}","availability":"https://schema.org/InStock"}}</script>{% endblock %}
+{% block meta %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"{{ car.brand.name|escapejs }} {{ car.name|escapejs }}","description":"{{ car.description|default:'Авто из Китая под ключ'|striptags|escapejs }}"{% if car.photo %},"image":"{{ request.scheme }}://{{ request.get_host }}{% static car.photo %}"{% endif %},"brand":{"@type":"Brand","name":"{{ car.brand.name|escapejs }}"},"offers":{"@type":"Offer","priceCurrency":"CNY","price":"{{ car.price_cny|floatformat:0 }}","availability":"https://schema.org/InStock"}}</script>{% endblock %}
 {% block content %}
 <section class="sec"><div class="wrap">
   <nav class="crumbs"><a href="/">Главная</a> / <a href="/catalog/">Каталог</a> / <a href="/catalog/?brand={{ car.brand_id }}">{{ car.brand.name }}</a> / <span>{{ car.name }}</span></nav>

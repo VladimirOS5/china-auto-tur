@@ -61,12 +61,14 @@ def cabinet(request):
             o.save()
         return redirect("cabinet")
     orders = Order.objects.all() if manager else Order.objects.filter(user=request.user)
+    buyer = request.user.groups.filter(name="buyers").exists()
     return render(
         request,
         "cabinet.html",
         {
             "orders": orders.select_related("car", "trim").prefetch_related("options"),
             "manager": manager,
+            "buyer": buyer,
             "statuses": Order.STATUS,
         },
     )

@@ -1,11 +1,8 @@
 from django.db import connection
-from django.shortcuts import render, get_object_or_404
+from django.http import HttpResponseForbidden
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect
-from .models import Purchase
-from django.shortcuts import render
-from .models import Brand, Car, Trim
-from .models import Brand, Car
+from .models import Brand, Car, Purchase
 
 
 def catalog(request):
@@ -37,6 +34,7 @@ def catalog(request):
         cur.execute(sql, params)
         cols = [c[0] for c in cur.description]
         cars = [dict(zip(cols, row)) for row in cur.fetchall()]
+    active_brand = Brand.objects.filter(id=int(brand)).first() if brand.isdigit() else None
     return render(
         request,
         "catalog.html",
@@ -44,6 +42,7 @@ def catalog(request):
             "cars": cars,
             "brands": Brand.objects.all(),
             "brand": brand,
+            "active_brand": active_brand,
             "low": low,
             "high": high,
             "sort": sort,
@@ -66,12 +65,20 @@ def car_page(request, slug):
     )
 
 
+def _is_manager(user):
+    return user.is_staff or user.groups.filter(name="managers").exists()
+
+
+def _is_buyer_or_manager(user):
+    return _is_manager(user) or user.groups.filter(name="buyers").exists()
+
+
 @login_required
 def purchase_list(request):
     # байер видит свои закупки, менеджер и админ видят все
-    is_manager = (
-        request.user.groups.filter(name="managers").exists() or request.user.is_staff
-    )
+    if not _is_buyer_or_manager(request.user):
+        return HttpResponseForbidden("Доступ только для байеров и менеджеров")
+    is_manager = _is_manager(request.user)
     if is_manager:
         purchases = Purchase.objects.all()
     else:
@@ -89,6 +96,8 @@ def purchase_list(request):
 @login_required
 def purchase_add(request):
     # новая закупка: машина из каталога и заметка байера
+    if not _is_buyer_or_manager(request.user):
+        return HttpResponseForbidden("Доступ только для байеров и менеджеров")
     if request.method == "POST":
         car = Car.objects.filter(id=request.POST.get("car", "")).first()
         if car:
@@ -101,8 +110,13 @@ def purchase_add(request):
 
 @login_required
 def purchase_status(request, pk):
-    # байер двигает свою закупку по статусам
-    purchase = Purchase.objects.filter(pk=pk, buyer=request.user).first()
+    # байер двигает свою закупку по статусам, менеджер — любую
+    if not _is_buyer_or_manager(request.user):
+        return HttpResponseForbidden("Доступ только для байеров и менеджеров")
+    if _is_manager(request.user):
+        purchase = Purchase.objects.filter(pk=pk).first()
+    else:
+        purchase = Purchase.objects.filter(pk=pk, buyer=request.user).first()
     if purchase and request.POST.get("status") in dict(Purchase.STATUS):
         purchase.status = request.POST["status"]
         purchase.save()
