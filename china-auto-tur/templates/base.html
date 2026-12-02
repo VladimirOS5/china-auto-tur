@@ -12,7 +12,7 @@
   <meta property="og:title" content="{% block og_title %}China Auto Tur — автомобили из Китая под ключ{% endblock %}" />
   <meta property="og:description" content="{% block og_desc %}Подбор, выкуп и доставка автомобилей из Китая под ключ за 30 дней.{% endblock %}" />
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}" />
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=9" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=11" />
   {% block meta %}{% endblock %}
 </head>
 <body>
@@ -111,13 +111,13 @@
     <div class="container">
       <div class="footer__grid">
         <div class="footer__col">
-          <span class="logo">CHINA-AUTO-TUR</span>
+          <span class="logo">CHINA-<span>AUTO</span>-TUR</span>
           <p class="footer__desc">Подбор, выкуп и доставка автомобилей из Китая под ключ. Цена известна до оплаты, сроки — в договоре.</p>
           <div class="footer__socials">
-            <a href="https://t.me/chinaautotur" aria-label="Telegram"><span class="icon">send</span></a>
-            <a href="https://wa.me/74950000000" aria-label="WhatsApp"><span class="icon">chat</span></a>
-            <a href="https://vk.com/chinaautotur" aria-label="VK"><span class="icon">forum</span></a>
-            <a href="https://youtube.com/@chinaautotur" aria-label="YouTube"><span class="icon">play_arrow</span></a>
+            <a href="https://t.me/chinaautotur" aria-label="Telegram"><img src="{% static 'icons/telegram.svg' %}" alt="Telegram"></a>
+            <a href="https://wa.me/74950000000" aria-label="WhatsApp"><img src="{% static 'icons/whatsapp.svg' %}" alt="WhatsApp"></a>
+            <a href="https://vk.com/chinaautotur" aria-label="VK"><img src="{% static 'icons/vk.svg' %}" alt="VK"></a>
+            <a href="https://youtube.com/@chinaautotur" aria-label="YouTube"><img src="{% static 'icons/youtube.svg' %}" alt="YouTube"></a>
           </div>
         </div>
         <div class="footer__col">
@@ -193,6 +193,6 @@
     </div>
   </div>
 
-  <script src="{% static 'js/main.js' %}?v=9"></script>
+  <script src="{% static 'js/main.js' %}?v=11"></script>
 </body>
 </html>
