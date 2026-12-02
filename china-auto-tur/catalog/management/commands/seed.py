@@ -10,7 +10,11 @@ from calc.models import Currency, Customs, Fee
 from catalog.models import Brand, Car, Purchase, Trim
 from orders.models import Option, Order
 
-EXT = (".webp", ".jpg", ".jpeg", ".png")
+EXT = (".webp", ".avif", ".jpg", ".jpeg", ".png")
+
+
+def _norm(text):
+    return "".join(ch for ch in (text or "").lower() if ch.isalnum())
 
 
 class Command(BaseCommand):
@@ -20,7 +24,15 @@ class Command(BaseCommand):
         static = Path(settings.BASE_DIR) / "static"
         cars_dir = static / "img" / "cars"
         made = 0
+        updated = 0
         if cars_dir.exists():
+            # Индекс актуальных файлов на диске для обновления старых путей после сжатия/очистки
+            disk_index = {}
+            for folder in sorted(p for p in cars_dir.iterdir() if p.is_dir()):
+                for f in sorted(folder.iterdir()):
+                    if f.is_file() and f.suffix.lower() in EXT:
+                        disk_index[(_norm(folder.name), _norm(f.stem))] = f.relative_to(static).as_posix()
+
             for i, folder in enumerate(
                 sorted(p for p in cars_dir.iterdir() if p.is_dir())
             ):
@@ -30,8 +42,14 @@ class Command(BaseCommand):
                 brand, _ = Brand.objects.get_or_create(name=folder.name)
                 # берём все фото папки, а не первые три: в каталог попадут все машины
                 for j, f in enumerate(files):
+                    rel_photo = f.relative_to(static).as_posix()
                     slug = f"{folder.name}-{f.stem}".lower().replace(" ", "-")[:160]
-                    if Car.objects.filter(slug=slug).exists():
+                    existing = Car.objects.filter(slug=slug).first()
+                    if existing:
+                        if existing.photo != rel_photo:
+                            existing.photo = rel_photo
+                            existing.save(update_fields=["photo"])
+                            updated += 1
                         continue
                     car = Car.objects.create(
                         brand=brand,
@@ -42,13 +60,31 @@ class Command(BaseCommand):
                         range_km=500 + j * 70,
                         accel=f"{4 + j * 0.4:.1f} с",
                         price_cny=200000 + i * 5000 + j * 20000,
-                        photo=f.relative_to(static).as_posix(),
+                        photo=rel_photo,
                         slug=slug,
                         description="Авто из Китая под ключ: проверка байером, доставка 30+ дней, гарантия 2 года.",
                     )
                     Trim.objects.create(car=car, name="Comfort", extra_cny=15000)
                     Trim.objects.create(car=car, name="Prestige", extra_cny=45000)
                     made += 1
+
+            # Чиним оставшиеся старые пути (например, с дефисами вместо пробелов или из удалённых дубликатов)
+            for car in Car.objects.select_related("brand").all():
+                if car.photo and (static / car.photo).exists():
+                    continue
+                key = (_norm(car.brand.name), _norm(car.name))
+                new_photo = disk_index.get(key)
+                if not new_photo and car.photo:
+                    stem_key = (_norm(car.brand.name), _norm(Path(car.photo).stem))
+                    new_photo = disk_index.get(stem_key)
+                if new_photo:
+                    dup_exists = Car.objects.filter(photo=new_photo).exclude(pk=car.pk).exists()
+                    if dup_exists and not car.orders.exists() and not car.purchases.exists():
+                        car.delete()
+                    else:
+                        car.photo = new_photo
+                        car.save(update_fields=["photo"])
+                        updated += 1
         if not Car.objects.exists():
             brand, _ = Brand.objects.get_or_create(name="Zeekr")
             Car.objects.create(
@@ -140,6 +176,6 @@ class Command(BaseCommand):
                 )
         self.stdout.write(
             self.style.SUCCESS(
-                f"Готово: добавлено {made}, всего машин {Car.objects.count()}"
+                f"Готово: добавлено {made}, обновлено фото {updated}, всего машин {Car.objects.count()}"
             )
         )

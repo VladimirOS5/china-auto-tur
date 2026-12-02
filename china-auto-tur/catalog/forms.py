@@ -9,7 +9,7 @@ from .models import Brand, Car
 def get_static_car_images():
     choices = [('', '--- Выберите фото из static/img/cars ---')]
     cars_dir = Path(settings.BASE_DIR) / 'static' / 'img' / 'cars'
-    allowed_ext = {'.jpg', '.jpeg', '.png', '.webp'}
+    allowed_ext = {'.jpg', '.jpeg', '.png', '.webp', '.avif'}
 
     if cars_dir.exists():
         for file_path in sorted(cars_dir.rglob('*')):
