@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
   <title>{% block title %}Авто из Китая под ключ — подбор и доставка | China Auto Tur{% endblock %}</title>
   <meta name="description" content="{% block desc %}Подбор, выкуп и доставка автомобилей из Китая под ключ за 30 дней. Прозрачная цена с таможней и логистикой. Гарантия 2 года.{% endblock %}" />
   <meta name="keywords" content="{% block keywords %}авто из Китая, купить авто из Китая, доставка авто из Китая под ключ, растаможка авто из Китая, китайские автомобили{% endblock %}" />
@@ -12,7 +14,7 @@
   <meta property="og:title" content="{% block og_title %}China Auto Tur — автомобили из Китая под ключ{% endblock %}" />
   <meta property="og:description" content="{% block og_desc %}Подбор, выкуп и доставка автомобилей из Китая под ключ за 30 дней.{% endblock %}" />
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}" />
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=13" />
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=19" />
   {% block meta %}{% endblock %}
 </head>
 <body>
@@ -69,14 +71,22 @@
           {% if request.user.is_staff %}
             <a href="/admin/" class="nav-link">Админка</a>
           {% endif %}
-          <a href="/accounts/cabinet/" class="nav-link">{{ request.user.username }}</a>
+          {% if "/accounts/cabinet/" in request.path %}
+            <span class="nav-link nav-link--active">{{ request.user.username }}</span>
+          {% else %}
+            <a href="/accounts/cabinet/" class="nav-link">{{ request.user.username }}</a>
+          {% endif %}
           <a href="/accounts/logout/" class="nav-link">Выйти</a>
         {% else %}
-          <a href="/accounts/login/" class="nav-link">Войти</a>
+          {% if "/accounts/login/" in request.path %}
+            <span class="nav-link nav-link--active">Войти</span>
+          {% else %}
+            <a href="/accounts/login/" class="nav-link">Войти</a>
+          {% endif %}
         {% endif %}
         <button type="button" class="btn btn--primary btn--m" data-modal-open="request">Заказать авто</button>
         <button type="button" class="burger" id="burger" aria-label="Меню">
-          <span></span><span></span><span></span>
+          <img src="{% static 'icons/burger.svg' %}" alt="" width="20" height="14" />
         </button>
       </div>
     </div>

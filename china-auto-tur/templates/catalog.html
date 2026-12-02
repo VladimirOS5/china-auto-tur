@@ -15,7 +15,7 @@
         <label>Цена от, ¥</label><input name="low" value="{{ low }}" type="number">
         <label>Цена до, ¥</label><input name="high" value="{{ high }}" type="number">
         <label>Сортировка</label>
-        <select name="sort"><option value="year" {% if sort == "year" %}selected{% endif %}>Сначала новые</option><option value="price_up" {% if sort == "price_up" %}selected{% endif %}>Дешевле</option><option value="price_down" {% if sort == "price_down" %}selected{% endif %}>Дороже</option></select>
+        <select name="sort"><option value="year" {% if sort == "year" %}selected{% endif %}>Сначала новые</option><option value="year_old" {% if sort == "year_old" %}selected{% endif %}>Сначала старые</option><option value="price_up" {% if sort == "price_up" %}selected{% endif %}>Дешевле</option><option value="price_down" {% if sort == "price_down" %}selected{% endif %}>Дороже</option></select>
         <button class="btn wide">Применить</button>
         <a class="btn ghost wide" href="/catalog/">Сбросить</a>
       </form>

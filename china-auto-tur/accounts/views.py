@@ -65,7 +65,7 @@ def cabinet(request):
         request,
         "cabinet.html",
         {
-            "orders": orders.select_related("car"),
+            "orders": orders.select_related("car", "trim").prefetch_related("options"),
             "manager": manager,
             "statuses": Order.STATUS,
         },

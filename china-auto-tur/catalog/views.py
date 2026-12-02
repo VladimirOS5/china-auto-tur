@@ -31,6 +31,7 @@ def catalog(request):
         "price_up": "c.price_cny ASC",
         "price_down": "c.price_cny DESC",
         "year": "c.year DESC",
+        "year_old": "c.year ASC",
     }.get(sort, "c.year DESC")
     with connection.cursor() as cur:
         cur.execute(sql, params)

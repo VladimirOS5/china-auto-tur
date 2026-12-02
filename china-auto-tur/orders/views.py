@@ -52,6 +52,89 @@ def success(request):
     return render(request, "success.html")
 
 
+_BRAND_ALIASES = {
+    "зикр": "zeekr",
+    "хавал": "haval",
+    "бид": "byd",
+    "лисян": "li",
+    "ли авто": "li",
+    "лиавто": "li",
+    "джили": "geely",
+    "чери": "chery",
+    "танк": "tank",
+    "чанган": "changan",
+    "войя": "voyah",
+    "аватр": "avatr",
+    "эксид": "exeed",
+    "омода": "omoda",
+    "джетур": "jetour",
+    "сяоми": "xiaomi",
+    "монжаро": "monjaro",
+}
+
+
+def _extract_budget_cny(text):
+    import re
+    m = re.search(r"(\d[\d\s]{1,8})\s*(тыс|тысяч|¥|юан)", text)
+    if m:
+        num = int(re.sub(r"\s+", "", m.group(1)))
+        if m.group(2).startswith("тыс") and num < 10000:
+            num *= 1000
+        if 50000 <= num <= 2000000:
+            return num
+    for m in re.finditer(r"\b(\d{5,7})\b", text):
+        num = int(m.group(1))
+        if 50000 <= num <= 2000000:
+            return num
+    return None
+
+
+def _pick_car(brand_q, comment):
+    text = f"{brand_q} {comment}".lower()
+    for ru, en in _BRAND_ALIASES.items():
+        if ru in text:
+            text += f" {en}"
+
+    budget = _extract_budget_cny(text)
+    want_engine = None
+    if "электр" in text:
+        want_engine = "electric"
+    elif "гибрид" in text:
+        want_engine = "hybrid"
+    elif "бензин" in text:
+        want_engine = "petrol"
+    prefer_new = "нов" in text or "до 3" in text
+
+    best_car, best_score = None, 0
+    for c in Car.objects.select_related("brand").all():
+        score = 0
+        b_name = c.brand.name.lower()
+        m_name = c.name.lower()
+        if m_name in text:
+            score += 100
+        elif any(w in text for w in m_name.split() if len(w) > 1):
+            score += 60
+        if b_name in text:
+            score += 50
+        if want_engine and c.engine == want_engine:
+            score += 20
+        if budget is not None:
+            if c.price_cny <= budget:
+                score += 30
+            else:
+                score -= 20
+        if prefer_new and c.year >= 2023:
+            score += 10
+        if score > best_score:
+            best_score, best_car = score, c
+        elif score == best_score and score > 0 and best_car:
+            if prefer_new and c.year > best_car.year:
+                best_car = c
+            elif budget is not None and abs(c.price_cny - budget) < abs(best_car.price_cny - budget):
+                best_car = c
+    return best_car
+
+
 @require_POST
 def quick(request):
     name = request.POST.get("name", "").strip()
@@ -60,12 +143,7 @@ def quick(request):
         return JsonResponse({"ok": False, "error": "Проверьте имя, телефон и согласие"}, status=400)
     brand_q = request.POST.get("brand", "").strip()
     comment = request.POST.get("comment", "").strip()
-    car = None
-    if brand_q:
-        car = (
-            Car.objects.filter(name__icontains=brand_q).first()
-            or Car.objects.filter(brand__name__icontains=brand_q).first()
-        )
+    car = _pick_car(brand_q, comment)
     full_comment = f"Марка: {brand_q}. {comment}".strip() if brand_q else comment
     Order.objects.create(
         car=car,
