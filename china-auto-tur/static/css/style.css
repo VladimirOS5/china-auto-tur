@@ -1205,7 +1205,7 @@ a.contact-row__value:hover { color: #4d7cfe; }
 .footer .logo span { display: inline; color: var(--cyan); font-size: inherit; padding: 0; }
 .footer .footer__title { font-weight: 800; font-size: 15px; color: #ffffff; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 6px; }
 .footer__info { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
-.footer .footer__label { font-size: 12px; font-weight: 700; letter-spacing: 0.8px; color: #4d7cfe; padding: 0; }
+.footer .footer__label { font-size: 14px; font-weight: 700; letter-spacing: 0.6px; color: #4d7cfe; padding: 0; }
 .footer__addr { display: block; color: #a6a6b0; font-size: 14px; padding: 0; }
 .footer__bottom {
   display: flex;

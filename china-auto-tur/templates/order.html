@@ -19,7 +19,7 @@
       <label>Имя</label><input name="name" value="{{ form.name }}">{% if errors.name %}<p class="err">{{ errors.name }}</p>{% endif %}
       <label>Телефон</label><input type="tel" inputmode="tel" maxlength="18" name="phone" value="{{ form.phone }}" placeholder="+7 (___) ___-__-__" required>{% if errors.phone %}<p class="err">{{ errors.phone }}</p>{% endif %}
       <label>Email</label><input name="email" type="email" value="{{ form.email }}">
-      <label>Город</label><input name="city" value="{{ form.city }}">
+      <label>Город</label><input name="city" value="{{ form.city }}" required>{% if errors.city %}<p class="err">{{ errors.city }}</p>{% endif %}
       <label>Комментарий</label><textarea name="comment" rows="4">{{ form.comment }}</textarea>
       <label class="chk"><input type="checkbox" name="consent"><span>Согласен на обработку данных, <a href="/policy/">политика</a></span></label>
       {% if errors.consent %}<p class="err">{{ errors.consent }}</p>{% endif %}

@@ -17,10 +17,13 @@ def order_page(request):
         form = request.POST
         name = form.get("name", "").strip()
         phone = form.get("phone", "").strip()
+        city = form.get("city", "").strip()
         if not name:
             errors["name"] = "Напишите имя"
         if not digits_ok(phone):
             errors["phone"] = "Телефон в формате +7 и 10 цифр"
+        if not city:
+            errors["city"] = "Укажите город"
         if not form.get("consent"):
             errors["consent"] = "Нужно согласие на обработку данных"
         if not errors:
@@ -36,7 +39,7 @@ def order_page(request):
                 total += o.price_cny
             order = Order.objects.create(
                 car=car, trim=trim, name=name, phone=phone,
-                email=form.get("email", ""), city=form.get("city", ""),
+                email=form.get("email", ""), city=city,
                 comment=form.get("comment", ""), total_cny=total,
                 user=request.user if request.user.is_authenticated else None)
             order.options.set(chosen)
